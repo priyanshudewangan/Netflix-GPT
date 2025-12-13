@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 const Header = () => {
   return (
-    <div className='flex justify-between items-center top-0 left-0 bg-black border-2 border-solid border-amber-950'>
+    <div className='absolute w-full z-1 bg-gradient-to-b from-black to-transparent flex items-center justify-between'>
       <img  
         className='min-w-[100px] w-[12%] p-5' 
         src='https://images.ctfassets.net/y2ske730sjqp/821Wg4N9hJD8vs5FBcCGg/9eaf66123397cc61be14e40174123c40/Vector__3_.svg?w=460' 
