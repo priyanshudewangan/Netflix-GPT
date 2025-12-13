@@ -1,10 +1,19 @@
-import './App.css'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import Body from './components/Body'
+import Login from './components/Login'
+import { Routes, Route } from 'react-router-dom'
+import BasePage from './components/BasePage'
 
 function App() {
-
   return (
     <>
-      <h1 className='font-bold'>Hello world</h1>
+      <Header />
+      <Routes>
+        <Route path="/" element={<BasePage />} />
+        <Route path="/login" element={<Login />} />
+      </Routes>
+      <Footer />
     </>
   )
 }
