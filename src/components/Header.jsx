@@ -1,20 +1,61 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { useNavigate } from "react-router-dom"
+import { useSelector } from 'react-redux';
+//this useSelector reads data from redux store
+
+import { signOut } from 'firebase/auth';
+import { auth } from '../utils/firebase';
+
 
 const Header = () => {
+
+  const user = useSelector((store) => store.user);
+
+  const navigate = useNavigate();
+
+  //making signOut feature
+  const handleSignOut = () => {
+    signOut(auth).then(() => {
+      navigate("/");
+    });
+  };
+
+  const handleClick = () => {
+    navigate("/")
+  }
+
   return (
-    <div className='absolute w-full z-1 bg-gradient-to-b from-black to-transparent flex items-center justify-between'>
-      <img  
-        className='min-w-[100px] w-[12%] p-5' 
-        src='https://images.ctfassets.net/y2ske730sjqp/821Wg4N9hJD8vs5FBcCGg/9eaf66123397cc61be14e40174123c40/Vector__3_.svg?w=460' 
-        alt='Netflix Logo' 
+    <div className='absolute top-0 left-0 w-full h-20 px-6 bg-gradient-to-b from-black to-transparent flex items-center justify-between z-50'>
+      <img
+        onClick={handleClick}
+        className='w-[120px] cursor-pointer'
+        src='https://images.ctfassets.net/y2ske730sjqp/821Wg4N9hJD8vs5FBcCGg/9eaf66123397cc61be14e40174123c40/Vector__3_.svg?w=460'
+        alt='Netflix Logo'
       />
 
-      {/* <Link to="/login"> */}
-        <button className='hover:cursor-pointer w-[70px] text-[14px] text-white flex justify-center flex-row border-solid p-2 rounded-[5px] bg-red-600 mr-3.5'>
+      {user ? (
+        <div className="flex items-center gap-4">
+          <img
+            src="https://wallpapers.com/images/hd/netflix-profile-pictures-1000-x-1000-qo9h82134t9nv0j0.jpg"
+            alt="user avatar"
+            className="w-8 h-8 rounded-full cursor-pointer border border-white"
+          />
+          <button
+            onClick={handleSignOut}
+            className="text-white text-sm hover:underline"
+          >
+            Sign Out
+          </button>
+        </div>
+      ) : (
+        <button
+          className="text-white text-sm"
+          onClick={() => navigate("/login")}
+        >
           Sign In
         </button>
-      {/* </Link> */}
+      )}
+
     </div>
   )
 }

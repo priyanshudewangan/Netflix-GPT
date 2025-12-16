@@ -1,31 +1,33 @@
-import React from 'react'
-import Login from './Login'
-import Browse from './Browse'
-import { createBrowserRouter, Router } from 'react-router-dom'
-import { RouterProvider } from 'react-router-dom'
-import BasePage from './BasePage'
+import React, { useEffect } from 'react';
+import { getAuth, onAuthStateChanged } from "firebase/auth";
+import { useDispatch } from 'react-redux';
+import { addUser, removeUser } from "../utils/userSlice";
 
-const Body = () => {
+const Body = ({ children }) => {
+  const dispatch = useDispatch();
 
-  const appRouter = createBrowserRouter([
-    {
-      path: "/",
-      element: <BasePage />
-    },
+  useEffect(() => {
+    const auth = getAuth();
 
-    {
-      path: "/browse",
-      element: <Browse/>
-    }
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        const { uid, email, displayName } = user;
+        dispatch(addUser({ uid, email, displayName }));
+      } else {
+        dispatch(removeUser());
+      }
+    });
 
-  ])
-  
+    return () => unsubscribe();
+  }, []);
+  //Its inside useEffect Because we want it to run once.
+
 
   return (
-    <div className='bg-black flex flex-col  justify-center items-center w-full h-screen'>
-        <RouterProvider router={appRouter}/> 
+    <div className="bg-black w-full h-screen">
+      {children}
     </div>
-  )
-}
+  );
+};
 
-export default Body
+export default Body;

@@ -1,21 +1,24 @@
-import Header from './components/Header'
-import Footer from './components/Footer'
+
 import Body from './components/Body'
 import Login from './components/Login'
 import { Routes, Route } from 'react-router-dom'
 import BasePage from './components/BasePage'
+import Browse from './components/Browse'
+import { Provider } from 'react-redux' //1st step
+import appStore from './utils/appStore' //2nd step
 
 function App() {
   return (
-    <>
-      <Header />
-      <Routes>
-        <Route path="/" element={<BasePage />} />
-        <Route path="/login" element={<Login />} />
-      </Routes>
-      <Footer />
-    </>
-  )
+    <Provider store={appStore}>
+      <Body>
+        <Routes>
+          <Route path="/" element={<BasePage />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/browse" element={<Browse />} />
+        </Routes>
+      </Body>
+    </Provider>
+  );
 }
 
 export default App
