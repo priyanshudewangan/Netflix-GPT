@@ -1,10 +1,11 @@
 import React from 'react'
 import { useNavigate } from "react-router-dom"
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 //this useSelector reads data from redux store
 
 import { signOut } from 'firebase/auth';
 import { auth } from '../utils/firebase';
+import { toggleGptSearchView } from '../utils/GptSlice';
 
 
 const Header = () => {
@@ -12,6 +13,13 @@ const Header = () => {
   const user = useSelector((store) => store.user);
 
   const navigate = useNavigate();
+
+  const dispatch = useDispatch();
+  const handleButtonClick = () => {
+    //Toogle GPT search
+    dispatch(toggleGptSearchView());
+
+  }
 
   //making signOut feature
   const handleSignOut = () => {
@@ -35,6 +43,11 @@ const Header = () => {
 
       {user ? (
         <div className="flex items-center gap-4">
+          <button 
+            onClick={handleButtonClick}
+            className="bg-red-600 hover:bg-red-700  text-white px-4 py-2 rounded-md text-sm font-medium transition">
+            GPT Search
+          </button>
           <img
             src="https://wallpapers.com/images/hd/netflix-profile-pictures-1000-x-1000-qo9h82134t9nv0j0.jpg"
             alt="user avatar"
