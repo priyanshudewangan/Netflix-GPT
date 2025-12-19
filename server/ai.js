@@ -1,6 +1,10 @@
 import fetch from "node-fetch";
 
 export const getMovieIntent = async (text) => {
+    if (!import.meta.env.VITE_ENABLE_GPT) {
+    throw new Error("GPT disabled in production");
+  }
+
   const response = await fetch("http://localhost:11434/api/generate", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -10,7 +14,6 @@ export const getMovieIntent = async (text) => {
 User text: "${text}"
 
 Extract:
-- mood
 - genres
 - keywords
 

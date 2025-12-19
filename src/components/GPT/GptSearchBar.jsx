@@ -50,6 +50,7 @@ const GptSearchBar = () => {
       >
         Search
       </button>
+
     </form>
   );
 };

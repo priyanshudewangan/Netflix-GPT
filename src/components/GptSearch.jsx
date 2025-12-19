@@ -7,6 +7,7 @@ const GptSearch = () => {
     <div className="pt-[8%] bg-black min-h-screen">
         <GptSearchBar/>
         <GptMovieSuggestions />
+        
     </div>
   )
 }

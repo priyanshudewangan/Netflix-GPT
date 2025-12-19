@@ -17,7 +17,7 @@ const Header = () => {
   const dispatch = useDispatch();
   const handleButtonClick = () => {
     //Toogle GPT search
-    dispatch(toggleGptSearchView());
+    dispatch(toggleGptSearchView(true));
 
   }
 
@@ -29,8 +29,13 @@ const Header = () => {
   };
 
   const handleClick = () => {
-    navigate("/")
-  }
+    if (user) {
+      // dispatch(toggleGptSearchView(false));
+      navigate("/browse");
+    } else {
+      navigate("/");
+    }
+  };
 
   return (
     <div className='absolute top-0 left-0 w-full h-20 px-6 bg-gradient-to-b from-black to-transparent flex items-center justify-between z-50'>

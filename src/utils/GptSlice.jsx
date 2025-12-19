@@ -13,9 +13,12 @@ const GptSlice = createSlice({
         addGptMovies: (state, action) => {
             state.movies = action.payload;
         },
+        clearGptMovies: (state) => {
+            state.movies = null;
+        }
     },
 })
 
-export const { toggleGptSearchView, addGptMovies } = GptSlice.actions
+export const { toggleGptSearchView, addGptMovies, clearGptMovies} = GptSlice.actions
 
 export default GptSlice.reducer
