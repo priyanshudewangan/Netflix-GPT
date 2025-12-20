@@ -8,18 +8,20 @@ const MovieList = ({title, movies}) => {
     
   return (
     <div className='bg-transparent'>
-        <h1 className='text-3xl font-bold bg-transparent text-white  py-4'>{title}</h1>
-        <div className='flex gap-4 overflow-x-scroll'>
+        <h1 className='text-xl md:text-3xl font-bold bg-transparent text-white py-3 md:py-4'>
+          {title}
+        </h1>
+        <div className='flex gap-3 md:gap-4 overflow-x-scroll scrollbar-hide'>
             {movies.map((movie,index) => (
                 //Giving indexing
-                <div key={movie.id} className='flex items-center gap-2'>
+                <div key={movie.id} className='flex items-center gap-2 flex-shrink-0'>
                     {/* Numbering */}
                     
                     {title=== "Now Playing" ? 
 
                       <span
-                      className="text-transparent text-[10rem] font-extrabold -mr-8"
-                      style={{ WebkitTextStroke: "4px gray" }}
+                      className="text-transparent text-[6rem] md:text-[10rem] font-extrabold -mr-6 md:-mr-8"
+                      style={{ WebkitTextStroke: "3px gray" }}
                       >
                       {index + 1}
                     </span>

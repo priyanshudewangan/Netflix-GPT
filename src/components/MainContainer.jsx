@@ -13,16 +13,18 @@ const MainContainer = () => {
     const { original_title, overview, id } = mainMovie;
 
     return (
-        <div className="relative w-full min-h-screen z-0">
+        <div className="relative w-full h-[60vh] md:min-h-screen z-0">
             {/* Background video */}
             <VideoBg movieId={id} />
 
             {/* Dark overlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-transparent z-0"></div>
+            <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-black via-black/70 to-transparent z-0"></div>
             
             {/* Overlay content */}
-            <div className="relative z-10">
-                <VideoTitle title={original_title} overview={overview} />
+            <div className="relative z-10 h-full flex items-end md:items-center">
+                <div className="px-4 pb-6 md:px-16 md:pb-0 w-full">
+                  <VideoTitle title={original_title} overview={overview} />
+                </div>
             </div>
         </div>
     )
