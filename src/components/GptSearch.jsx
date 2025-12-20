@@ -1,6 +1,6 @@
 import React from 'react'
-import GptSearchBar from './GPT/gptSearchBar'
-import GptMovieSuggestions from './GPT/gptMovieSuggestions'
+import GptMovieSuggestions from './gpt/gptMovieSuggestions'
+import GptSearchBar from './gpt/gptSearchBar'
 
 const GptSearch = () => {
   return (
