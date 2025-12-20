@@ -1,23 +1,22 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const userSlice = createSlice({
-
   name: "user",
-  initialState: null,
-  reducers: { 
-
-    //This can make changes to the userSlice
-
+  initialState: {
+    user: null,
+    authChecked: false,
+  },
+  reducers: {
     addUser: (state, action) => {
-      return action.payload;
+      state.user = action.payload;
+      state.authChecked = true;
     },
-
-    removeUser: (state, action) => {
-      return null;
+    removeUser: (state) => {
+      state.user = null;
+      state.authChecked = true;
     },
   },
 });
 
 export const { addUser, removeUser } = userSlice.actions;
-
 export default userSlice.reducer;
