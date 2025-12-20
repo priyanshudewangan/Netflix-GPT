@@ -9,8 +9,12 @@ import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import Header from "./Header";
 
+import { useDispatch } from "react-redux";
+import { addUser } from "../utils/userSlice";
+
 const Login = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   // 🔑 get user from Redux
   const user = useSelector((store) => store.user);
@@ -73,6 +77,20 @@ const Login = () => {
 
   // ⛔ prevent UI flash if user already exists
   if (user) return null;
+
+  //handling Demo login
+
+  const handleDemoLogin = () => {
+  dispatch(
+    addUser({
+      uid: "demo-user",
+      email: "demo@netflix.com",
+      displayName: "Demo User",
+    })
+  );
+
+  navigate("/browse");
+};
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-black">
@@ -145,6 +163,14 @@ const Login = () => {
             {isSignIn ? "Sign Up Now" : "Sign In now"}
           </span>
         </p>
+        <div className="flex justify-center items-center">
+          <button
+            onClick={handleDemoLogin}
+            className="mt-4 bg-red-500 p-2 rounded-lg"
+          >
+            Demo Login
+          </button>
+        </div>
       </div>
     </div>
   );
